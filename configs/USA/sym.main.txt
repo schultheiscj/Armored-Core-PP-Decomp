@@ -1,0 +1,2 @@
+func_8001302C = 0x8001302C; // type:func
+func_80011F50 = 0x80011F50; // type:func

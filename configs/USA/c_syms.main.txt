@@ -1,0 +1,1 @@
+D_80040F48_s = 0x80040F48;  /* the system block, not volatile (func_80017A3C) */

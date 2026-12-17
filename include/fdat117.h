@@ -1,0 +1,82 @@
+#ifndef FDAT117_H
+#define FDAT117_H
+
+#include "common.h"
+#include "moa/fdat005.h"  /* MOA's types, for code ported from it (tools/ac1_types.py) */
+#include "psyq_gte.h"
+#include "gte.h"
+
+typedef struct StBox {
+    SVECTOR a;
+    SVECTOR b;
+} StBox;
+
+typedef struct StActor {
+    u8 _pad0[8];
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 unkE;
+    u8 _pad10[0x18];
+    u16 unk28;
+    u16 unk2A;
+} StActor;
+
+typedef struct StPlayerPP {
+    u8 _pad0[0x10];
+    u16 unk10;
+    u8 _pad12[0x226 - 0x12];
+    StBox box1;
+    StBox box2;
+    u8 _pad246[0x3A0 - 0x246];
+    StActor *unk3A0;
+    u8 _pad3A4[4];
+} StPlayerPP;
+
+typedef struct Sub801C6800 {
+    void (*unk0)();
+    void (*unk4)();
+    u8 unk8;
+    u8 unk9;
+    u8 _padA[0x2];
+    u32 unkC;
+} Sub801C6800;
+
+typedef struct Obj801C6800 {
+    s16 unk0;
+    s16 unk2;
+    s16 unk4;
+    s16 unk6;
+    u8 _pad8[0x6];
+    u16 unkE;
+    u8 _pad10[0x4];
+    Sub801C6800 *unk14;
+    u8 _pad18[0xA];
+    u8 unk22;
+    u8 unk23;
+    u16 unk24;
+    u8 _pad26[0x2];
+    u16 unk28;
+    u8 unk2A;
+    u8 _pad2B[0x1];
+    u16 unk2C;
+    u8 _pad2E[0x2];
+} Obj801C6800;
+
+typedef struct StTrigB {
+    u16 x;
+    u16 y;
+    u16 z;
+    u8 _pad6[0x22 - 6];
+    u8 ext[6];
+    u8 unk28;
+} StTrigB;
+
+/* @decls (tools/portlib.py) */
+void func_80095A44(OvZone *arg0);
+void *func_80071E5C(s32 arg0);
+extern u16 D_800956E2;
+extern StPlayerPP D_800424E8[];
+void func_80095810(StPlayerPP *pl, StBox *box, s32 bit);
+
+#endif /* FDAT117_H */
